@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complete English Grammar — Learn &amp; Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;0,900;1,600&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1b1730;
+  --cream:#fbf6ee;
+  --card:#ffffff;
+  --indigo:#3b2f78;
+  --indigo-deep:#241a4d;
+  --teal:#0f9e94;
+  --coral:#f2542d;
+  --amber:#f4a300;
+  --pink:#e94f7a;
+  --line:#e6ded0;
+  --shadow: 0 6px 20px rgba(36,26,77,0.08);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:'Inter',sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.6;
+}
+h1,h2,h3,h4{font-family:'Fraunces',serif; margin:0 0 .4em 0; color:var(--indigo-deep);}
+a{color:var(--teal);}
+.hero{
+  background:radial-gradient(circle at 15% 20%, #4a3b96 0%, var(--indigo) 45%, var(--indigo-deep) 100%);
+  color:#fff;
+  padding:56px 24px 70px;
+  position:relative;
+  overflow:hidden;
+}
+.hero::after{
+  content:"";
+  position:absolute; inset:0;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,0.12) 1.5px, transparent 1.5px);
+  background-size:26px 26px;
+  opacity:.5;
+}
+.hero-inner{position:relative; max-width:1100px; margin:0 auto;}
+.eyebrow{
+  display:inline-block; font-family:'Space Mono',monospace; font-size:.78rem;
+  letter-spacing:.12em; text-transform:uppercase; background:rgba(255,255,255,.12);
+  padding:6px 14px; border-radius:999px; margin-bottom:18px; border:1px solid rgba(255,255,255,.25);
+}
+.hero h1{color:#fff; font-size:clamp(2rem,5vw,3.4rem); font-weight:900; max-width:820px;}
+.hero p{max-width:640px; font-size:1.05rem; color:#e6e0fa;}
+.hero-stats{display:flex; gap:28px; flex-wrap:wrap; margin-top:28px;}
+.hero-stats div{font-family:'Space Mono',monospace;}
+.hero-stats .num{font-size:1.9rem; font-weight:700; color:var(--amber);}
+.hero-stats .lbl{font-size:.78rem; color:#cfc7f0; text-transform:uppercase; letter-spacing:.08em;}
+
+.layout{display:flex; max-width:1300px; margin:-34px auto 0; padding:0 20px 60px; gap:26px; align-items:flex-start;}
+.sidebar{
+  position:sticky; top:16px; flex:0 0 280px;
+  background:var(--card); border-radius:16px; box-shadow:var(--shadow);
+  padding:18px 16px; max-height:calc(100vh - 32px); overflow-y:auto;
+  border:1px solid var(--line);
+}
+.sidebar h4{font-size:.75rem; text-transform:uppercase; letter-spacing:.1em; color:#8a7fb0; margin-bottom:10px;}
+.sidebar .search{
+  width:100%; padding:9px 12px; border-radius:10px; border:1.5px solid var(--line);
+  margin-bottom:12px; font-family:'Inter'; font-size:.85rem; background:var(--cream);
+}
+.nav-item{
+  display:flex; align-items:center; gap:10px;
+  padding:9px 10px; border-radius:10px; cursor:pointer; font-size:.86rem; font-weight:500;
+  color:var(--ink); margin-bottom:2px; border-left:3px solid transparent;
+}
+.nav-item .n{font-family:'Space Mono',monospace; font-size:.72rem; color:#a89ed0; width:20px; flex:0 0 20px;}
+.nav-item:hover{background:#f2eefc;}
+.nav-item.active{background:linear-gradient(90deg,#efe9ff,#fdf0e6); border-left:3px solid var(--coral); color:var(--indigo-deep); font-weight:700;}
+
+.content{flex:1; min-width:0;}
+.topbar{
+  display:flex; justify-content:space-between; align-items:center;
+  background:var(--card); border-radius:14px; padding:12px 18px; margin-bottom:20px;
+  box-shadow:var(--shadow); border:1px solid var(--line); font-size:.85rem; color:#6a608f;
+}
+.topbar b{color:var(--indigo-deep);}
+.progress-wrap{width:160px; height:8px; background:#eee6f9; border-radius:99px; overflow:hidden;}
+.progress-bar{height:100%; background:linear-gradient(90deg,var(--teal),var(--amber)); width:0%; transition:width .3s;}
+
+section.topic{
+  background:var(--card); border-radius:18px; padding:30px 32px; margin-bottom:26px;
+  box-shadow:var(--shadow); border:1px solid var(--line); scroll-margin-top:16px;
+}
+.topic-head{display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap; border-bottom:2px dashed var(--line); padding-bottom:14px; margin-bottom:18px;}
+.topic-head .tag{font-family:'Space Mono',monospace; font-size:.72rem; color:var(--coral); text-transform:uppercase; letter-spacing:.1em;}
+.topic-head h2{font-size:1.65rem; margin-top:2px;}
+.print-btn{
+  background:var(--indigo-deep); color:#fff; border:none; padding:9px 16px; border-radius:10px;
+  font-family:'Inter'; font-weight:600; font-size:.82rem; cursor:pointer; display:flex; gap:6px; align-items:center;
+  transition:transform .15s, background .15s;
+}
+.print-btn:hover{background:var(--coral); transform:translateY(-1px);}
+
+.explain p, .explain li{font-size:.98rem; color:#332a55;}
+.explain ul{padding-left:20px;}
+.rule-box{
+  background:#fbf3ff; border-left:4px solid var(--pink); border-radius:8px; padding:12px 16px; margin:14px 0; font-size:.94rem;
+}
+.example-box{
+  background:#eefaf6; border-left:4px solid var(--teal); border-radius:8px; padding:12px 16px; margin:14px 0;
+}
+.example-box .ex-title{font-family:'Space Mono',monospace; font-size:.72rem; text-transform:uppercase; color:var(--teal); letter-spacing:.08em; margin-bottom:6px;}
+.example-box ul{margin:0; padding-left:18px;}
+.example-box li{margin-bottom:4px; font-size:.94rem;}
+.example-box li b{color:var(--indigo-deep);}
+
+.quiz-block{margin-top:26px; padding-top:20px; border-top:2px dashed var(--line);}
+.quiz-head{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;}
+.quiz-head h3{font-size:1.15rem; display:flex; align-items:center; gap:8px;}
+.quiz-head h3::before{content:"📝";}
+.q-item{
+  background:var(--cream); border-radius:12px; padding:14px 16px; margin-bottom:12px; border:1px solid var(--line);
+}
+.q-item p.q-text{font-weight:600; margin:0 0 10px 0; color:var(--indigo-deep); font-size:.95rem;}
+.opt{
+  display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:8px; cursor:pointer;
+  margin-bottom:6px; font-size:.9rem; border:1.5px solid transparent; background:#fff;
+}
+.opt:hover{border-color:var(--amber);}
+.opt input{accent-color:var(--indigo);}
+.opt.correct{background:#e2f7ec; border-color:var(--teal); font-weight:600;}
+.opt.wrong{background:#fdeaea; border-color:var(--coral);}
+.check-btn{
+  background:linear-gradient(90deg,var(--coral),var(--amber)); border:none; color:#fff; font-weight:700;
+  padding:11px 22px; border-radius:99px; cursor:pointer; font-size:.92rem; box-shadow:0 4px 12px rgba(242,84,45,.35);
+}
+.check-btn:hover{filter:brightness(1.05);}
+.score-tag{
+  font-family:'Space Mono',monospace; font-weight:700; padding:8px 16px; border-radius:99px; background:var(--indigo-deep); color:#fff; font-size:.85rem;
+}
+.reset-btn{background:none; border:1.5px solid var(--line); padding:9px 16px; border-radius:99px; cursor:pointer; font-size:.85rem; color:#6a608f; font-weight:600;}
+
+footer{text-align:center; padding:26px; color:#8a7fb0; font-size:.8rem;}
+
+@media (max-width: 900px){
+  .layout{flex-direction:column;}
+  .sidebar{position:static; width:100%; max-height:none;}
+  section.topic{padding:22px 18px;}
+}
+
+/* ---- PRINT MODE ---- */
+@media print{
+  .hero, .sidebar, .topbar, .print-btn, .check-btn, .reset-btn, footer{display:none !important;}
+  body{background:#fff;}
+  .layout{padding:0; margin:0; display:block;}
+  section.topic{display:none; box-shadow:none; border:none; padding:0; margin:0;}
+  section.topic.print-active{display:block !important;}
+  .opt{border:1px solid #ccc !important;}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">Grammar Reference &amp; Practice Lab</span>
+    <h1>The Complete English Grammar Toolkit : MANOHAR KGF</h1>
+    <p>Every core topic — explained in plain language, backed by real examples, and locked in with a 10-question practice quiz. Study a section, test yourself, print what you need.</p>
+    <div class="hero-stats">
+      <div><div class="num" id="stat-topics">19</div><div class="lbl">Topics</div></div>
+      <div><div class="num" id="stat-questions">190</div><div class="lbl">Quiz Questions</div></div>
+      <div><div class="num">100%</div><div class="lbl">Printable</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h4>Jump to a topic</h4>
+    <input class="search" id="navSearch" placeholder="Search topics...">
+    <div id="navList"></div>
+  </aside>
+
+  <main class="content">
+    <div class="topbar">
+      <div>Overall quiz score: <b id="overallScore">0 / 0</b></div>
+      <div class="progress-wrap"><div class="progress-bar" id="overallBar"></div></div>
+    </div>
+    <div id="topicsContainer"></div>
+  </main>
+</div>
+
+<footer>Built for classroom &amp; self-study use — covers parts of speech through common usage errors.</footer>
+
+<script>
+/* ============================= DATA ============================= */
+const TOPICS = [
+
+{
+id:"parts-of-speech", tag:"Foundations", title:"Parts of Speech",
+explain:`
+<p>Every English word plays one of eight grammatical roles in a sentence, called parts of speech. Knowing the role a word is playing tells you how it behaves and where it can go.</p>
+<ul>
+<li><b>Noun</b> — names a person, place, thing, or idea (dog, London, freedom).</li>
+<li><b>Pronoun</b> — replaces a noun (he, they, which, myself).</li>
+<li><b>Verb</b> — shows an action or state of being (run, is, become).</li>
+<li><b>Adjective</b> — describes a noun (tall, blue, happy).</li>
+<li><b>Adverb</b> — describes a verb, adjective, or another adverb, often answering how/when/where (quickly, very, yesterday).</li>
+<li><b>Preposition</b> — shows a relationship between a noun and another word (in, on, under, before).</li>
+<li><b>Conjunction</b> — joins words, phrases, or clauses (and, but, because).</li>
+<li><b>Interjection</b> — expresses sudden emotion (Wow! Ouch! Hey!).</li>
+</ul>
+<div class="rule-box">The same word can be a different part of speech depending on its job: "I <b>watch</b> TV" (verb) vs "I bought a new <b>watch</b>" (noun).</div>`,
+examples:[
+"Noun: The <b>teacher</b> praised the <b>students</b>.",
+"Pronoun: <b>She</b> gave <b>it</b> to <b>them</b>.",
+"Verb: The children <b>are playing</b> outside.",
+"Adjective: It was a <b>bright</b>, <b>sunny</b> day.",
+"Adverb: He drives <b>carefully</b> and <b>always</b> arrives early.",
+"Preposition: The cat is <b>under</b> the table.",
+"Conjunction: I like tea <b>but</b> not coffee.",
+"Interjection: <b>Wow!</b> That was amazing."
+],
+quiz:[
+{q:"Which word is a noun in: 'The children played happily in the park'?", opts:["played","happily","park","in"], a:2},
+{q:"Identify the pronoun: 'She gave him the book.'", opts:["gave","She","book","the"], a:1},
+{q:"Which is a verb? 'They quickly finished the race.'", opts:["quickly","race","finished","the"], a:2},
+{q:"Choose the adjective: 'It was a beautiful, quiet evening.'", opts:["It","was","beautiful","evening"], a:2},
+{q:"Which word is an adverb in: 'He speaks English fluently.'", opts:["English","speaks","fluently","He"], a:2},
+{q:"Select the preposition: 'The keys are on the table.'", opts:["are","on","the","keys"], a:1},
+{q:"Which is a conjunction? 'I wanted to go, but it rained.'", opts:["wanted","but","rained","go"], a:1},
+{q:"Which word is an interjection? 'Ouch! That really hurt.'", opts:["That","really","hurt","Ouch"], a:3},
+{q:"In 'freedom is precious', 'freedom' is a:", opts:["verb","noun","adjective","adverb"], a:1},
+{q:"'Run' in 'Don't run in the hallway' functions as a:", opts:["noun","verb","adjective","preposition"], a:1}
+]
+},
+
+{
+id:"sentence-structure", tag:"Foundations", title:"Sentence Structure",
+explain:`
+<p>Every complete sentence needs a subject and a predicate. The <b>subject</b> is who or what the sentence is about; the <b>predicate</b> contains the verb and says something about the subject.</p>
+<ul>
+<li><b>Subject</b> — the doer or topic (The dog, My sister, It).</li>
+<li><b>Predicate</b> — everything else, built around the verb (barked loudly, is a doctor).</li>
+<li><b>Direct object</b> — receives the action directly (She read <u>a book</u>).</li>
+<li><b>Indirect object</b> — receives the direct object (She gave <u>him</u> a book).</li>
+<li><b>Complement</b> — completes the meaning of the subject or object (She is <u>a doctor</u>; They made him <u>captain</u>).</li>
+</ul>
+<div class="rule-box">Basic pattern: Subject + Verb + (Object/Complement). Example: <b>The chef</b> (subject) <b>cooked</b> (verb) <b>dinner</b> (object).</div>`,
+examples:[
+"Subject only: <b>The old bridge</b> collapsed.",
+"Subject + Verb + Direct Object: <b>Maria</b> plays <b>the violin</b>.",
+"Subject + Verb + Indirect Object + Direct Object: <b>He</b> sent <b>her</b> a letter.",
+"Subject + Linking Verb + Complement: <b>The soup</b> tastes <b>delicious</b>.",
+"Subject + Verb + Object + Object Complement: They elected <b>her</b> president."
+],
+quiz:[
+{q:"Identify the subject: 'The energetic puppy chased its tail.'", opts:["chased","its tail","The energetic puppy","tail"], a:2},
+{q:"What is the predicate in 'Our team won the championship'?", opts:["Our team","won the championship","the championship","won"], a:1},
+{q:"Find the direct object: 'She baked a chocolate cake.'", opts:["She","baked","a chocolate cake","cake baked"], a:2},
+{q:"Find the indirect object: 'The teacher gave the students homework.'", opts:["homework","the teacher","the students","gave"], a:2},
+{q:"Which is a subject complement? 'The movie was fantastic.'", opts:["movie","was","fantastic","The"], a:2},
+{q:"In 'They named the baby Sophia', 'Sophia' is a(n):", opts:["direct object","object complement","subject","indirect object"], a:1},
+{q:"Which sentence has only a subject and verb (no object)?", opts:["Birds fly.","She reads books.","He gave me a gift.","They call him boss."], a:0},
+{q:"What part of 'The manager scheduled the meeting for Monday' is the predicate?", opts:["The manager","scheduled the meeting for Monday","the meeting","for Monday"], a:1},
+{q:"Identify the direct object: 'The children built a sandcastle.'", opts:["The children","built","a sandcastle","children built"], a:2},
+{q:"'My brother is a pilot.' — 'a pilot' functions as a:", opts:["direct object","subject","complement","indirect object"], a:2}
+]
+},
+
+{
+id:"types-of-sentences", tag:"Foundations", title:"Types of Sentences (by Purpose)",
+explain:`
+<p>Based on purpose, sentences fall into four types:</p>
+<ul>
+<li><b>Declarative</b> — makes a statement, ends with a period. "The sun rises in the east."</li>
+<li><b>Interrogative</b> — asks a question, ends with a question mark. "Did you finish your homework?"</li>
+<li><b>Imperative</b> — gives a command or request, often ends with a period or exclamation mark, subject "you" is usually implied. "Close the door."</li>
+<li><b>Exclamatory</b> — expresses strong emotion, ends with an exclamation mark. "What a beautiful view!"</li>
+</ul>`,
+examples:[
+"Declarative: <b>She works as an engineer.</b>",
+"Interrogative: <b>Where did you put my keys?</b>",
+"Imperative: <b>Please sit down.</b>",
+"Exclamatory: <b>What a fantastic goal that was!</b>"
+],
+quiz:[
+{q:"'Please pass the salt.' is a(n):", opts:["Declarative","Interrogative","Imperative","Exclamatory"], a:2},
+{q:"'How amazing that sunset is!' is a(n):", opts:["Declarative","Exclamatory","Imperative","Interrogative"], a:1},
+{q:"'The train departs at noon.' is a(n):", opts:["Interrogative","Imperative","Declarative","Exclamatory"], a:2},
+{q:"'Have you ever visited Japan?' is a(n):", opts:["Declarative","Interrogative","Exclamatory","Imperative"], a:1},
+{q:"Which sentence type usually has an implied subject 'you'?", opts:["Declarative","Interrogative","Imperative","Exclamatory"], a:2},
+{q:"'Watch out for the step!' is best classified as:", opts:["Declarative","Imperative/Exclamatory (warning command)","Interrogative","None of these"], a:1},
+{q:"Which punctuation typically ends an interrogative sentence?", opts:["Period","Question mark","Exclamation mark","Comma"], a:1},
+{q:"'I can't believe we won!' is a(n):", opts:["Declarative","Exclamatory","Imperative","Interrogative"], a:1},
+{q:"'Turn left at the next signal.' is a(n):", opts:["Declarative","Interrogative","Imperative","Exclamatory"], a:2},
+{q:"'Isn't the weather lovely today?' is a(n):", opts:["Declarative","Imperative","Exclamatory","Interrogative"], a:3}
+]
+},
+
+{
+id:"sentence-structures-grammatical", tag:"Foundations", title:"Sentence Structures (by Clause Pattern)",
+explain:`
+<p>Based on the number and type of clauses, sentences are classified as:</p>
+<ul>
+<li><b>Simple</b> — one independent clause. "I love coffee."</li>
+<li><b>Compound</b> — two or more independent clauses joined by a coordinating conjunction (FANBOYS) or semicolon. "I love coffee, but I prefer tea."</li>
+<li><b>Complex</b> — one independent clause + one or more dependent clauses. "Although it rained, we went hiking."</li>
+<li><b>Compound-Complex</b> — two+ independent clauses and at least one dependent clause. "Although it rained, we went hiking, and we still had fun."</li>
+</ul>`,
+examples:[
+"Simple: <b>The baby cried.</b>",
+"Compound: <b>She studied hard, so she passed the exam.</b>",
+"Complex: <b>Because he was late, he missed the bus.</b>",
+"Compound-Complex: <b>Although she was tired, she finished the report, and she submitted it on time.</b>"
+],
+quiz:[
+{q:"'The dog barked loudly.' is a:", opts:["Simple sentence","Compound sentence","Complex sentence","Compound-complex sentence"], a:0},
+{q:"'He wanted to travel, but he had no money.' is a:", opts:["Simple","Compound","Complex","Compound-complex"], a:1},
+{q:"'When the bell rang, the students left.' is a:", opts:["Simple","Compound","Complex","Compound-complex"], a:2},
+{q:"'Although she was nervous, she gave the speech, and everyone applauded.' is:", opts:["Simple","Compound","Complex","Compound-complex"], a:3},
+{q:"Which conjunction group is used to form compound sentences?", opts:["Relative pronouns","FANBOYS","Subordinators","Determiners"], a:1},
+{q:"A complex sentence contains:", opts:["Only independent clauses","One independent and one/more dependent clauses","No verbs","Only dependent clauses"], a:1},
+{q:"'I called her, but she didn't answer.' has how many independent clauses?", opts:["1","2","3","0"], a:1},
+{q:"'Since it was raining, we stayed home.' is a:", opts:["Simple","Compound","Complex","Compound-complex"], a:2},
+{q:"'She sings and she dances.' is a:", opts:["Simple","Compound","Complex","Compound-complex"], a:1},
+{q:"Which best describes a compound-complex sentence?", opts:["One clause only","Two+ independent clauses, no dependent clause","Two+ independent clauses plus at least one dependent clause","One independent clause plus an interjection"], a:2}
+]
+},
+
+{
+id:"verb-tenses", tag:"Verbs", title:"Verb Tenses",
+explain:`
+<p>English verb tenses combine three times (present, past, future) with four aspects (simple, continuous, perfect, perfect continuous), giving 12 main tenses.</p>
+<ul>
+<li><b>Simple</b> — a fact or habit: I <b>work</b> / I <b>worked</b> / I <b>will work</b>.</li>
+<li><b>Continuous (Progressive)</b> — an ongoing action: I <b>am working</b> / I <b>was working</b> / I <b>will be working</b>.</li>
+<li><b>Perfect</b> — completed before another point: I <b>have worked</b> / I <b>had worked</b> / I <b>will have worked</b>.</li>
+<li><b>Perfect Continuous</b> — ongoing up to a point: I <b>have been working</b> / I <b>had been working</b> / I <b>will have been working</b>.</li>
+</ul>`,
+examples:[
+"Present Simple: She <b>walks</b> to school.",
+"Present Continuous: She <b>is walking</b> right now.",
+"Present Perfect: She <b>has walked</b> five miles today.",
+"Present Perfect Continuous: She <b>has been walking</b> for an hour.",
+"Past Simple: He <b>finished</b> the report.",
+"Past Continuous: He <b>was finishing</b> the report when I called.",
+"Past Perfect: He <b>had finished</b> before I arrived.",
+"Future Simple: They <b>will arrive</b> tomorrow.",
+"Future Perfect: They <b>will have arrived</b> by noon."
+],
+quiz:[
+{q:"'She has lived here for ten years.' is which tense?", opts:["Present simple","Present perfect","Present continuous","Past perfect"], a:1},
+{q:"'They were playing football when it started to rain.' uses:", opts:["Past continuous","Past perfect","Present continuous","Future continuous"], a:0},
+{q:"'By next year, I will have graduated.' is:", opts:["Future simple","Future perfect","Future continuous","Future perfect continuous"], a:1},
+{q:"Choose the correct present continuous form: 'He ___ dinner right now.'", opts:["cooks","is cooking","cooked","has cooked"], a:1},
+{q:"'I had already eaten when they arrived.' shows:", opts:["An action completed before another past action","An ongoing present action","A future plan","A present habit"], a:0},
+{q:"'She has been studying since morning.' is which tense?", opts:["Present perfect continuous","Past perfect continuous","Present continuous","Present perfect"], a:0},
+{q:"Which sentence is in the simple past?", opts:["He walks daily.","He walked yesterday.","He has walked.","He is walking."], a:1},
+{q:"'We will be traveling this time tomorrow.' is:", opts:["Future continuous","Future perfect","Future simple","Present continuous"], a:0},
+{q:"'They had been waiting for two hours before the bus came.' is:", opts:["Past perfect continuous","Present perfect continuous","Past continuous","Past perfect"], a:0},
+{q:"Which tense describes a general truth or habitual action?", opts:["Present continuous","Present simple","Present perfect","Past continuous"], a:1}
+]
+},
+
+{
+id:"subject-verb-agreement", tag:"Verbs", title:"Subject-Verb Agreement",
+explain:`
+<p>A verb must agree in number with its subject: singular subjects take singular verbs, plural subjects take plural verbs.</p>
+<ul>
+<li>Ignore words between subject and verb: "The <b>box</b> of chocolates <b>is</b> on the table."</li>
+<li>Two subjects joined by <b>and</b> usually take a plural verb: "Tom and Jerry <b>are</b> friends."</li>
+<li>With <b>or/nor</b>, the verb agrees with the nearer subject: "Neither the teacher nor the students <b>were</b> ready."</li>
+<li>Indefinite pronouns like <i>everyone, each, nobody</i> take singular verbs: "Everyone <b>is</b> here."</li>
+<li>Collective nouns (team, family) usually take a singular verb when acting as one unit: "The team <b>is</b> winning."</li>
+</ul>`,
+examples:[
+"Correct: <b>The list of items is</b> on the desk.",
+"Correct: <b>Neither of the boys is</b> coming.",
+"Correct: <b>Everybody knows</b> the answer.",
+"Correct: <b>My brother and sister live</b> abroad.",
+"Correct: <b>Either the manager or the employees decide.</b>"
+],
+quiz:[
+{q:"Choose the correct verb: 'The group of students ___ excited.'", opts:["is","are","were","have been"], a:0},
+{q:"Choose the correct verb: 'Neither the cat nor the dogs ___ hungry.'", opts:["is","are","was","has"], a:1},
+{q:"Choose the correct verb: 'Everyone ___ invited to the party.'", opts:["is","are","were","have"], a:0},
+{q:"Choose the correct verb: 'The news ___ surprising.'", opts:["is","are","were","have"], a:0},
+{q:"Choose the correct verb: 'My friends and I ___ going to the movies.'", opts:["is","are","was","has"], a:1},
+{q:"Choose the correct verb: 'Each of the players ___ a medal.'", opts:["receive","receives","are receiving","have received"], a:1},
+{q:"Choose the correct verb: 'The committee ___ meeting every Friday.'", opts:["is","are","were","have"], a:0},
+{q:"Choose the correct verb: 'Either the manager or the staff ___ responsible.'", opts:["is","are","am","were"], a:1},
+{q:"Choose the correct verb: 'Mathematics ___ my favorite subject.'", opts:["is","are","were","have been"], a:0},
+{q:"Choose the correct verb: 'The scissors ___ on the table.'", opts:["is","are","was","has"], a:1}
+]
+},
+
+{
+id:"pronoun-antecedent-agreement", tag:"Pronouns", title:"Pronoun-Antecedent Agreement",
+explain:`
+<p>A pronoun must agree with its antecedent (the noun it refers to) in number and gender.</p>
+<ul>
+<li>Singular antecedent → singular pronoun: "Each <b>student</b> must bring <b>his or her</b> book."</li>
+<li>Plural antecedent → plural pronoun: "The <b>students</b> brought <b>their</b> books."</li>
+<li>Indefinite pronouns like <i>everyone, someone, each</i> are singular: "Everyone raised <b>their</b> (or his/her) hand."</li>
+<li>Collective nouns take a singular pronoun when treated as one unit: "The team celebrated <b>its</b> win."</li>
+</ul>`,
+examples:[
+"Correct: <b>Sarah</b> forgot <b>her</b> umbrella.",
+"Correct: <b>The children</b> lost <b>their</b> way.",
+"Correct: <b>Each of the girls</b> brought <b>her</b> own lunch.",
+"Correct: <b>The company</b> announced <b>its</b> new policy."
+],
+quiz:[
+{q:"'Every student must submit ___ assignment.'", opts:["their","his or her","they","them"], a:1},
+{q:"'The jury reached ___ verdict.'", opts:["their","its","they","them"], a:1},
+{q:"'Neither Sam nor his brothers brought ___ tickets.'", opts:["his","their","its","her"], a:1},
+{q:"'Each of the dogs wagged ___ tail.'", opts:["their","its","they","them"], a:1},
+{q:"'The girls finished ___ homework early.'", opts:["her","their","its","his"], a:1},
+{q:"'Somebody left ___ jacket in the classroom.'", opts:["their","his or her","they","them"], a:1},
+{q:"'The team celebrated ___ victory together.'", opts:["their","its","they","them"], a:1},
+{q:"'Both of the boys lost ___ way.'", opts:["his","their","its","her"], a:1},
+{q:"'Anyone can bring ___ own snacks.'", opts:["their","his or her","they","them"], a:1},
+{q:"'The company reported an increase in ___ profits.'", opts:["their","its","they","them"], a:1}
+]
+},
+
+{
+id:"active-passive-voice", tag:"Verbs", title:"Active and Passive Voice",
+explain:`
+<p>In the <b>active voice</b>, the subject performs the action. In the <b>passive voice</b>, the subject receives the action, formed with a form of "be" + past participle, often followed by "by + agent".</p>
+<div class="rule-box">Active: Subject + Verb + Object → "The chef cooked the meal."<br>Passive: Object + be + past participle + (by + subject) → "The meal was cooked by the chef."</div>
+<p>Passive voice is useful when the doer is unknown, unimportant, or when the focus should be on the action/receiver.</p>`,
+examples:[
+"Active: <b>The cat chased the mouse.</b> → Passive: <b>The mouse was chased by the cat.</b>",
+"Active: <b>They built this house in 1990.</b> → Passive: <b>This house was built in 1990.</b>",
+"Active: <b>Someone stole my bike.</b> → Passive: <b>My bike was stolen.</b>",
+"Active: <b>The company will launch the product.</b> → Passive: <b>The product will be launched by the company.</b>"
+],
+quiz:[
+{q:"Which sentence is passive?", opts:["The chef cooked dinner.","Dinner was cooked by the chef.","The chef is cooking dinner.","The chef cooks dinner."], a:1},
+{q:"Convert to passive: 'The teacher explains the lesson.'", opts:["The lesson explains the teacher.","The lesson is explained by the teacher.","The lesson was explained.","The teacher is explained."], a:1},
+{q:"Convert to passive: 'They will finish the project.'", opts:["The project will be finished by them.","The project finishes them.","The project was finished.","They finished the project."], a:0},
+{q:"Which is the active version of 'The book was written by her'?", opts:["She was writing the book.","She writes the book.","She wrote the book.","The book writes her."], a:2},
+{q:"Passive voice is typically formed with:", opts:["be + past participle","have + past participle","be + present participle","do + base verb"], a:0},
+{q:"Which sentence correctly uses passive voice?", opts:["The window broke by the wind.","The window was broken by the wind.","The window breaks the wind.","The window is break by wind."], a:1},
+{q:"Convert to active: 'The letter was sent by Anna.'", opts:["Anna sent the letter.","Anna was sending the letter.","Anna sends the letter to.","The letter sends Anna."], a:0},
+{q:"Passive voice is most useful when:", opts:["The doer is important","The doer is unknown or unimportant","Emphasizing the subject","Writing dialogue only"], a:1},
+{q:"Convert to passive: 'People speak English worldwide.'", opts:["English speaks people worldwide.","English is spoken worldwide.","English was spoken worldwide.","English speaks worldwide."], a:1},
+{q:"Which is passive? ", opts:["He is painting the wall.","The wall is being painted by him.","He paints the wall.","He will paint the wall."], a:1}
+]
+},
+
+{
+id:"direct-indirect-speech", tag:"Verbs", title:"Direct and Indirect (Reported) Speech",
+explain:`
+<p><b>Direct speech</b> reports someone's exact words in quotation marks. <b>Indirect (reported) speech</b> reports the meaning without quotation marks, usually shifting tense, pronouns, and time/place words "backward."</p>
+<div class="rule-box">Common shifts: present→past ("I am" → he was), will→would, can→could; "this/here/now" → "that/there/then"; pronouns change to match the speaker.</div>`,
+examples:[
+"Direct: She said, <b>\"I am tired.\"</b> → Indirect: She said (that) <b>she was tired.</b>",
+"Direct: He said, <b>\"I will call you.\"</b> → Indirect: He said (that) <b>he would call me.</b>",
+"Direct: They said, <b>\"We saw the movie yesterday.\"</b> → Indirect: They said (that) <b>they had seen the movie the day before.</b>",
+"Direct: \"Are you coming?\" she asked. → Indirect: She asked <b>if I was coming.</b>",
+"Direct: He said, \"Close the door.\" → Indirect: He told me <b>to close the door.</b>"
+],
+quiz:[
+{q:"Convert to indirect: He said, 'I am happy.'", opts:["He said that he is happy.","He said that he was happy.","He said that I was happy.","He says he was happy."], a:1},
+{q:"Convert to indirect: She said, 'I will help you.'", opts:["She said she will help me.","She said she would help me.","She said she helps me.","She said I would help her."], a:1},
+{q:"Convert to indirect: 'I am reading a book,' he said.", opts:["He said that he was reading a book.","He said that he is reading a book.","He said he reads a book.","He said I am reading a book."], a:0},
+{q:"Convert to indirect: She asked, 'Where do you live?'", opts:["She asked where do I live.","She asked where I lived.","She asked where you live.","She asked where I live."], a:1},
+{q:"Convert to indirect: He said, 'I saw her yesterday.'", opts:["He said he saw her yesterday.","He said he had seen her the day before.","He said he sees her yesterday.","He said he has seen her yesterday."], a:1},
+{q:"'This is my book,' he said. → Indirect:", opts:["He said that this was his book.","He said that that was his book.","He said this is his book.","He said that it is his book."], a:1},
+{q:"Direct question 'Can you swim?' becomes indirect as:", opts:["She asked if I could swim.","She asked can I swim.","She asked if I can swim.","She asked that I could swim."], a:0},
+{q:"Direct command 'Sit down!' he said, becomes:", opts:["He said to sit down.","He told me to sit down.","He said that sit down.","He asked sit down."], a:1},
+{q:"'We are leaving now,' they said → Indirect:", opts:["They said they are leaving now.","They said they were leaving then.","They said we were leaving now.","They said they leave now."], a:1},
+{q:"Reported speech typically shifts tense:", opts:["Forward, closer to present","Backward, one step into the past","Not at all","Only for questions"], a:1}
+]
+},
+
+{
+id:"clauses", tag:"Sentence Building", title:"Clauses",
+explain:`
+<p>A clause is a group of words with a subject and a verb.</p>
+<ul>
+<li><b>Independent clause</b> — expresses a complete thought and can stand alone as a sentence. "She smiled."</li>
+<li><b>Dependent (subordinate) clause</b> — cannot stand alone; it depends on an independent clause. Types include:
+  <ul>
+    <li><b>Noun clause</b>: "I know <u>that she is right</u>."</li>
+    <li><b>Adjective (relative) clause</b>: "The man <u>who called</u> is my uncle."</li>
+    <li><b>Adverb clause</b>: "She left <u>because she was tired</u>."</li>
+  </ul>
+</li>
+</ul>`,
+examples:[
+"Independent: <b>The rain stopped.</b>",
+"Dependent (adverb clause): <b>Because it was late</b>, we went home.",
+"Dependent (adjective clause): The book <b>that you gave me</b> was great.",
+"Dependent (noun clause): I believe <b>that he is honest</b>.",
+"Combined: <b>Although she was scared</b>, she walked into the dark room."
+],
+quiz:[
+{q:"Which is an independent clause?", opts:["Because he was late","Although it rained","She finished her homework","When the phone rang"], a:2},
+{q:"Identify the dependent clause: 'Since it was raining, we stayed inside.'", opts:["we stayed inside","Since it was raining","it was raining, we","we stayed"], a:1},
+{q:"What type of clause is underlined? 'The car that I bought is fast.'", opts:["Noun clause","Adjective clause","Adverb clause","Independent clause"], a:1},
+{q:"What type of clause is 'that she passed the test' in 'I heard that she passed the test'?", opts:["Adjective clause","Adverb clause","Noun clause","Independent clause"], a:2},
+{q:"Which is a dependent clause?", opts:["He runs every morning.","When he runs every morning","He runs, and she walks.","He is a runner."], a:1},
+{q:"An independent clause:", opts:["Cannot stand alone","Expresses a complete thought and can stand alone","Always starts with a subordinator","Has no verb"], a:1},
+{q:"'Because she studied hard' is a:", opts:["Independent clause","Adverb (dependent) clause","Noun clause","Complete sentence"], a:1},
+{q:"Identify the adjective clause: 'The teacher who taught us math retired.'", opts:["who taught us math","The teacher retired","taught us math retired","The teacher who"], a:0},
+{q:"A sentence with only an independent clause is called a:", opts:["Complex sentence","Simple sentence","Compound-complex sentence","Fragment"], a:1},
+{q:"Which word commonly introduces an adverb clause?", opts:["who","which","because","that (as relative)"], a:2}
+]
+},
+
+{
+id:"phrases", tag:"Sentence Building", title:"Phrases",
+explain:`
+<p>A phrase is a group of related words without both a subject and a verb, functioning as a single part of speech.</p>
+<ul>
+<li><b>Noun phrase</b>: "the tall green tree" (acts as a noun).</li>
+<li><b>Verb phrase</b>: "has been working" (main verb + helping verbs).</li>
+<li><b>Adjective phrase</b>: "full of surprises" (describes a noun).</li>
+<li><b>Adverb phrase</b>: "very carefully" or "in the morning" (modifies a verb).</li>
+<li><b>Prepositional phrase</b>: "under the bridge" (preposition + object), can act as adjective or adverb.</li>
+</ul>`,
+examples:[
+"Noun phrase: <b>The old wooden chair</b> creaked.",
+"Verb phrase: She <b>has been studying</b> all night.",
+"Adjective phrase: A story <b>full of twists</b> kept us hooked.",
+"Adverb phrase: He finished the race <b>in record time</b>.",
+"Prepositional phrase: The cat slept <b>on the windowsill</b>."
+],
+quiz:[
+{q:"Identify the noun phrase: 'The bright red car sped away.'", opts:["sped away","The bright red car","red car sped","away"], a:1},
+{q:"Identify the verb phrase: 'She had been waiting for hours.'", opts:["for hours","had been waiting","waiting for","She had"], a:1},
+{q:"Identify the prepositional phrase: 'The keys are inside the drawer.'", opts:["The keys","are","inside the drawer","keys are"], a:2},
+{q:"What kind of phrase is 'very quickly' in 'He ran very quickly'?", opts:["Noun phrase","Adverb phrase","Adjective phrase","Prepositional phrase"], a:1},
+{q:"What kind of phrase is 'eager to help' in 'A student eager to help'?", opts:["Noun phrase","Verb phrase","Adjective phrase","Adverb phrase"], a:2},
+{q:"A phrase differs from a clause because a phrase:", opts:["Always has a subject and verb","Lacks a subject-verb pair","Cannot be part of a sentence","Is always at the end of a sentence"], a:1},
+{q:"Identify the prepositional phrase: 'They walked through the park.'", opts:["They walked","through the park","walked through","the park walked"], a:1},
+{q:"'Running through the fields' functions as a:", opts:["Noun phrase","Gerund/participial phrase","Prepositional phrase only","Independent clause"], a:1},
+{q:"Which is a verb phrase?", opts:["the tall building","is being repaired","under the table","very slowly"], a:1},
+{q:"'On the top shelf' in 'The books on the top shelf are mine' acts as a(n):", opts:["Noun phrase","Adjective phrase (modifying books)","Adverb phrase","Verb phrase"], a:1}
+]
+},
+
+{
+id:"modifiers", tag:"Sentence Building", title:"Modifiers (Misplaced and Dangling)",
+explain:`
+<p>A modifier describes or limits another word. Problems arise when modifiers are placed incorrectly.</p>
+<ul>
+<li><b>Misplaced modifier</b> — placed too far from the word it describes, creating confusion. "She almost drove her kids to school every day" (almost seems to modify drove, not every day).</li>
+<li><b>Dangling modifier</b> — the word it should modify isn't in the sentence at all. "Walking to the store, the rain began to fall" (the rain wasn't walking).</li>
+</ul>
+<div class="rule-box">Fix: place modifiers next to the word they describe, and make sure the subject they logically modify is actually present. "Walking to the store, <b>I</b> got caught in the rain."</div>`,
+examples:[
+"Misplaced: She served sandwiches to the children <b>wrapped in plastic</b>. → Fixed: She served <b>sandwiches wrapped in plastic</b> to the children.",
+"Dangling: <b>Having finished the homework,</b> the TV was turned on. → Fixed: <b>Having finished the homework,</b> Tom turned on the TV.",
+"Misplaced: He only ate vegetables on Sundays. → Clearer: He ate only vegetables on Sundays.",
+"Dangling: <b>After reading the book,</b> the movie was a disappointment. → Fixed: <b>After reading the book,</b> I found the movie a disappointment."
+],
+quiz:[
+{q:"Which sentence has a dangling modifier?", opts:["Running down the street, the bus was missed by John.","John, running down the street, missed the bus.","John missed the bus while running.","Running down the street, John missed the bus."], a:0},
+{q:"Fix the dangling modifier: 'Having finished dinner, the dishes were washed.'", opts:["Having finished dinner, the dishes were washed by her.","Having finished dinner, she washed the dishes.","The dishes were washed having finished dinner.","Dinner finished, the dishes washed."], a:1},
+{q:"Which sentence is correctly modified?", opts:["She almost drove her car for an hour.","She drove her car for almost an hour.","Almost she drove her car an hour.","She drove almost her car an hour."], a:1},
+{q:"Identify the misplaced modifier: 'I saw a dog walking down the street with a wagging tail.'", opts:["No error","'with a wagging tail' should be closer to 'dog'","'walking down the street' is misplaced","'I saw' is the error"], a:1},
+{q:"Which is a corrected, clear sentence?", opts:["Covered in chocolate, I ate the strawberries.","I ate the strawberries covered in chocolate.","I ate covered in chocolate the strawberries.","Covered the strawberries in chocolate, I ate."], a:1},
+{q:"A dangling modifier occurs when:", opts:["A modifier has two meanings","The word it should describe is missing from the sentence","A sentence has too many adjectives","A modifier is placed correctly"], a:1},
+{q:"Which sentence contains a misplaced modifier?", opts:["She read a book on the bus about dinosaurs.","She read a book about dinosaurs on the bus.","On the bus, she read a book about dinosaurs.","She, on the bus, read a book about dinosaurs."], a:0},
+{q:"Correct the dangling modifier: 'Excited about the trip, the bags were packed quickly.'", opts:["Excited about the trip, she packed the bags quickly.","The bags, excited about the trip, were packed.","Excited, the trip's bags were packed.","No correction needed."], a:0},
+{q:"'Flying over the canyon, the view was breathtaking.' — this is a:", opts:["Correct sentence","Dangling modifier","Misplaced adjective","Parallel structure error"], a:1},
+{q:"Best fix for 'At the age of eight, my father gave me a bicycle.'", opts:["At the age of eight, I received a bicycle from my father.","My father, at the age of eight, gave me a bicycle.","No change needed.","At the age of eight my father's bicycle was given."], a:0}
+]
+},
+
+{
+id:"conditionals", tag:"Verbs", title:"Conditionals",
+explain:`
+<p>Conditional sentences describe cause-and-effect ("if") relationships and have an if-clause plus a main clause.</p>
+<ul>
+<li><b>Zero conditional</b> — general truths: If + present, present. "If you heat ice, it melts."</li>
+<li><b>First conditional</b> — real future possibility: If + present, will + base verb. "If it rains, we will stay home."</li>
+<li><b>Second conditional</b> — unreal/hypothetical present or future: If + past, would + base verb. "If I won the lottery, I would travel."</li>
+<li><b>Third conditional</b> — unreal past (regret): If + past perfect, would have + past participle. "If I had studied, I would have passed."</li>
+<li><b>Mixed conditional</b> — combines time frames, e.g., past condition with present result: "If I had studied medicine, I would be a doctor now."</li>
+</ul>`,
+examples:[
+"Zero: <b>If you mix red and blue, you get purple.</b>",
+"First: <b>If she calls, I will answer.</b>",
+"Second: <b>If I were rich, I would buy a yacht.</b>",
+"Third: <b>If they had left earlier, they would have caught the train.</b>",
+"Mixed: <b>If he had taken the job, he would be living abroad now.</b>"
+],
+quiz:[
+{q:"'If you heat water to 100°C, it boils.' is which conditional?", opts:["Zero","First","Second","Third"], a:0},
+{q:"'If it rains tomorrow, we will cancel the picnic.' is:", opts:["Zero","First","Second","Third"], a:1},
+{q:"'If I were you, I would apologize.' is:", opts:["Zero","First","Second","Third"], a:2},
+{q:"'If she had known, she would have come.' is:", opts:["Zero","First","Second","Third"], a:3},
+{q:"Complete: 'If it ___ tomorrow, we will stay indoors.'", opts:["rain","rains","rained","had rained"], a:1},
+{q:"Complete: 'If I ___ a bird, I would fly away.'", opts:["am","was","were","will be"], a:2},
+{q:"Complete: 'If he had studied, he ___ the exam.'", opts:["would pass","would have passed","will pass","passes"], a:1},
+{q:"Which conditional expresses a general scientific fact?", opts:["First","Second","Third","Zero"], a:3},
+{q:"'If I had saved money, I would be rich now.' is an example of:", opts:["First conditional","Zero conditional","Mixed conditional","Second conditional"], a:2},
+{q:"The 'if' clause in a second conditional uses:", opts:["Present simple","Past simple","Past perfect","Future simple"], a:1}
+]
+},
+
+{
+id:"articles-determiners", tag:"Nouns", title:"Articles and Determiners",
+explain:`
+<p>Articles (<b>a, an, the</b>) and determiners specify nouns.</p>
+<ul>
+<li><b>A/An</b> — indefinite articles, used with singular countable nouns when the item isn't specific. Use "an" before vowel sounds. "I saw <b>a</b> cat" / "an hour."</li>
+<li><b>The</b> — definite article, used for specific or already-mentioned nouns. "The cat I saw yesterday."</li>
+<li><b>Quantifiers</b> — determiners showing amount: some, any, much, many, few, little, several, all, most.</li>
+</ul>
+<div class="rule-box">"Many/few" go with countable nouns (many books); "much/little" go with uncountable nouns (much water, little time).</div>`,
+examples:[
+"A: I need <b>a</b> pen.",
+"An: She ate <b>an</b> apple.",
+"The: <b>The</b> Eiffel Tower is in Paris.",
+"Quantifier: There is <b>little</b> milk left.",
+"Quantifier: I have <b>many</b> friends."
+],
+quiz:[
+{q:"Choose the correct article: 'She is ___ honest person.'", opts:["a","an","the","(no article)"], a:1},
+{q:"Choose the correct article: 'He wants to be ___ engineer.'", opts:["a","an","the","(no article)"], a:1},
+{q:"Choose the correct article: '___ sun rises in the east.'", opts:["A","An","The","(no article)"], a:2},
+{q:"Choose the correct quantifier: 'There isn't ___ sugar left.'", opts:["many","much","few","several"], a:1},
+{q:"Choose the correct quantifier: 'She has ___ books on her shelf.'", opts:["much","little","many","a little"], a:2},
+{q:"Choose the correct article: 'I saw ___ owl in the garden.'", opts:["a","an","the","(no article)"], a:1},
+{q:"Which sentence is correct?", opts:["I need a advice.","I need an advice.","I need advice.","I need the advices."], a:2},
+{q:"Choose correctly: 'There are ___ students in the class today.'", opts:["much","little","few","a little"], a:2},
+{q:"Choose the correct article: 'He plays ___ guitar every evening.'", opts:["a","an","the","(no article)"], a:2},
+{q:"Which quantifier fits an uncountable noun? 'I have ___ time.'", opts:["many","few","little","several"], a:2}
+]
+},
+
+{
+id:"gerunds-infinitives-participles", tag:"Verbs", title:"Gerunds, Infinitives, and Participles",
+explain:`
+<p>Verbs can take non-finite forms that act like other parts of speech.</p>
+<ul>
+<li><b>Gerund</b> — verb + -ing used as a noun. "<b>Swimming</b> is fun." / "I enjoy <b>reading</b>."</li>
+<li><b>Infinitive</b> — "to" + base verb, can act as noun, adjective, or adverb. "I want <b>to leave</b>." / "This is the book <b>to read</b>."</li>
+<li><b>Participle</b> — verb form used as an adjective. Present participle (-ing): "the <b>barking</b> dog." Past participle (-ed/irregular): "the <b>broken</b> vase."</li>
+</ul>
+<div class="rule-box">Some verbs take a gerund (enjoy, avoid, finish), some take an infinitive (want, decide, hope), and some take either (like, start, begin).</div>`,
+examples:[
+"Gerund as subject: <b>Jogging</b> keeps me healthy.",
+"Gerund as object: She avoids <b>eating</b> junk food.",
+"Infinitive as noun: He decided <b>to resign</b>.",
+"Infinitive as adjective: I have work <b>to finish</b>.",
+"Present participle: The <b>sleeping</b> baby looked peaceful.",
+"Past participle: The <b>broken</b> window needs fixing."
+],
+quiz:[
+{q:"Identify the gerund: 'Swimming is her favorite hobby.'", opts:["is","her","Swimming","favorite"], a:2},
+{q:"Choose correctly: 'She enjoys ___ novels.'", opts:["read","to read","reading","reads"], a:2},
+{q:"Choose correctly: 'He decided ___ early.'", opts:["leaving","leave","to leave","left"], a:2},
+{q:"Identify the participle used as adjective: 'The broken chair needs repair.'", opts:["needs","broken","chair","repair"], a:1},
+{q:"Choose correctly: 'They finished ___ the project.'", opts:["to do","doing","do","did"], a:1},
+{q:"Which is an infinitive phrase? ", opts:["running fast","to win the race","the excited crowd","having won"], a:1},
+{q:"Identify the gerund phrase: 'Reading mystery novels relaxes me.'", opts:["relaxes me","Reading mystery novels","mystery novels","me relaxes"], a:1},
+{q:"Choose correctly: 'I want ___ you something.'", opts:["telling","to tell","tell","told"], a:1},
+{q:"The word 'interesting' in 'an interesting movie' is a:", opts:["Gerund","Present participle used as adjective","Infinitive","Past participle"], a:1},
+{q:"Choose correctly: 'She avoids ___ late.'", opts:["to arrive","arriving","arrive","arrived"], a:1}
+]
+},
+
+{
+id:"punctuation", tag:"Mechanics", title:"Punctuation Marks",
+explain:`
+<ul>
+<li><b>Comma (,)</b> — separates items in a list, joins clauses with a conjunction, sets off introductory elements. "I bought apples, bananas, and grapes."</li>
+<li><b>Semicolon (;)</b> — links two closely related independent clauses without a conjunction. "I have a test tomorrow; I can't go out tonight."</li>
+<li><b>Colon (:)</b> — introduces a list, explanation, or quote after a complete clause. "She had one goal: to win."</li>
+<li><b>Apostrophe (')</b> — shows possession or forms contractions. "Sara's book"; "it's" (it is).</li>
+<li><b>Quotation marks (" ")</b> — enclose direct speech or quoted text. She said, "I'm ready."</li>
+<li><b>Dash (—)</b> — sets off an abrupt break or emphasis. "He was, after all, the winner — a fact he never let us forget."</li>
+<li><b>Hyphen (-)</b> — joins compound words or word parts. "well-known author," "twenty-two."</li>
+</ul>`,
+examples:[
+"Comma: After the show, we went for dinner.",
+"Semicolon: The sky darkened; a storm was coming.",
+"Colon: He needed three things: courage, patience, and time.",
+"Apostrophe: The dog wagged <b>its</b> tail (no apostrophe needed here — possessive 'its' vs contraction 'it's').",
+"Quotation marks: \"Let's go,\" she said.",
+"Dash: The trip — long and exhausting — was worth it.",
+"Hyphen: She is a well-respected doctor."
+],
+quiz:[
+{q:"Which sentence uses a semicolon correctly?", opts:["I like tea; and coffee.","She was tired; she kept working.","He ran fast; because he was late.","I have; a car."], a:1},
+{q:"Choose the correct sentence:", opts:["Its a beautiful day.","It's a beautiful day.","Its' a beautiful day.","Its a' beautiful day."], a:1},
+{q:"Which uses a colon correctly?", opts:["He bought: apples and pears.","He needed: to leave.","He had one wish: to travel the world.","He was: happy."], a:2},
+{q:"Which sentence correctly uses an apostrophe for possession?", opts:["The dogs bone.","The dog's bone.","The dogs' bone (one dog).","The dogs's bone."], a:1},
+{q:"Choose the correctly punctuated list:", opts:["I need eggs milk and bread.","I need eggs, milk, and bread.","I need eggs, milk and, bread.","I need, eggs milk, and bread."], a:1},
+{q:"Which sentence correctly uses quotation marks?", opts:["She said I am tired.","She said, \"I am tired.\"","She said \"I am tired\".","She said: I am tired."], a:1},
+{q:"Which word is correctly hyphenated?", opts:["well known","well-known","wellknown","well_known"], a:1},
+{q:"Which shows correct use of a dash?", opts:["The result — surprisingly good — pleased everyone.","The result, surprisingly good pleased everyone —","The result — surprisingly good, pleased everyone.","The — result surprisingly good pleased everyone."], a:0},
+{q:"Which sentence needs a comma?", opts:["After dinner we watched a movie.","After dinner, we watched a movie.","We, watched a movie after dinner.","We watched, a movie after dinner."], a:1},
+{q:"Choose the correctly punctuated contraction: 'They ___ coming tonight.'", opts:["arent","are'nt","aren't","are'not"], a:2}
+]
+},
+
+{
+id:"capitalization", tag:"Mechanics", title:"Capitalization Rules",
+explain:`
+<ul>
+<li>Capitalize the first word of every sentence: "<b>T</b>he sun is shining."</li>
+<li>Capitalize proper nouns — specific names of people, places, organizations: <b>John</b>, <b>Paris</b>, <b>Microsoft</b>.</li>
+<li>Capitalize days, months, and holidays, but not seasons: <b>Monday</b>, <b>July</b>, <b>Christmas</b> — but "summer" stays lowercase.</li>
+<li>Capitalize titles when used with a name: <b>Doctor</b> Smith, <b>President</b> Lincoln — but lowercase when used generally: "the doctor arrived."</li>
+<li>Capitalize the pronoun "I" and the first word of a direct quotation.</li>
+<li>Capitalize major words in titles of books, movies, etc.: <i>The Great Gatsby</i>.</li>
+</ul>`,
+examples:[
+"Correct: My friend and <b>I</b> visited <b>Paris</b> in <b>April</b>.",
+"Correct: <b>Doctor</b> Lee will see you now.",
+"Incorrect: my Aunt loves Winter. → Correct: My aunt loves winter.",
+"Correct: She asked, \"<b>W</b>hat time is it?\"",
+"Correct: I just finished reading <i><b>The Catcher in the Rye</b></i>."
+],
+quiz:[
+{q:"Which sentence uses capitalization correctly?", opts:["we visited paris in the summer.","We visited Paris in the Summer.","We visited Paris in the summer.","we visited Paris in the summer."], a:2},
+{q:"Which is correct?", opts:["My uncle Bob lives in texas.","My Uncle bob lives in Texas.","My uncle Bob lives in Texas.","my uncle bob lives in texas."], a:2},
+{q:"Which sentence is correctly capitalized?", opts:["i think she is right.","I think She is right.","I think she is right.","I Think she is right."], a:2},
+{q:"Which title is capitalized correctly?", opts:["the lord of the rings","The Lord of the Rings","The lord Of The Rings","the Lord of the rings"], a:1},
+{q:"Choose the correct sentence:", opts:["We celebrate Independence day in july.","We celebrate independence Day in July.","We celebrate Independence Day in July.","we celebrate independence day in July."], a:2},
+{q:"Which is correct regarding seasons?", opts:["I love Winter.","I love winter.","I love Winter Season.","i love winter."], a:1},
+{q:"Which correctly capitalizes a title with a name?", opts:["president Obama spoke today.","President obama spoke today.","President Obama spoke today.","president obama Spoke today."], a:2},
+{q:"Choose the correct sentence:", opts:["She said, \"the meeting starts at noon.\"","She said, \"The meeting starts at noon.\"","she said, \"The meeting starts at noon.\"","She Said, \"the meeting starts at noon.\""], a:1},
+{q:"Which is correct?", opts:["My mother works at Google.","My Mother works at google.","my mother works at Google.","My mother Works at Google."], a:0},
+{q:"Choose the correctly capitalized sentence:", opts:["The Doctor said i was fine.","The doctor said I was fine.","the doctor said I Was fine.","The doctor said i was Fine."], a:1}
+]
+},
+
+{
+id:"parallel-structure", tag:"Style", title:"Parallel Structure",
+explain:`
+<p>Parallel structure means using the same grammatical form for items joined in a list, comparison, or pair (e.g., all gerunds, all infinitives, or matching phrase types).</p>
+<div class="rule-box">Not parallel: "She likes <b>hiking</b>, <b>to swim</b>, and <b>reading</b>."<br>Parallel: "She likes <b>hiking</b>, <b>swimming</b>, and <b>reading</b>."</div>
+<p>Parallelism matters especially in lists, with correlative conjunctions (either...or, not only...but also), and in comparisons.</p>`,
+examples:[
+"Not parallel: He is smart, funny, and <b>has kindness</b>. → Parallel: He is smart, funny, and <b>kind</b>.",
+"Not parallel: She likes to run, to swim, and biking. → Parallel: She likes <b>to run, to swim, and to bike</b>.",
+"Parallel with correlatives: He is <b>not only talented but also hardworking</b>.",
+"Not parallel: The manager asked us to arrive early, finishing our reports, and to be professional. → Parallel: The manager asked us to arrive early, finish our reports, and be professional."
+],
+quiz:[
+{q:"Which sentence is parallel?", opts:["She likes reading, writing, and to paint.","She likes reading, writing, and painting.","She likes to read, writing, and paint.","She likes read, write, and paint."], a:1},
+{q:"Choose the parallel sentence:", opts:["He is either lazy or he procrastinates.","He is either lazy or a procrastinator.","Either he is lazy or procrastinating.","He either lazy or procrastinates."], a:1},
+{q:"Which is correct?", opts:["The coach told us to run, jumping, and to stretch.","The coach told us to run, jump, and stretch.","The coach told us running, jump, and stretch.","The coach told us to running, jumping, stretch."], a:1},
+{q:"Choose the parallel sentence:", opts:["Not only was she smart but also kind.","Not only was she smart but also she was kind.","Not only smart but also she was kind.","She not only smart but also kind."], a:0},
+{q:"Which sentence lacks parallel structure?", opts:["I like swimming and biking.","I like to swim and to bike.","I like swimming and to bike.","I enjoy swimming, biking, and hiking."], a:2},
+{q:"Choose the parallel version: 'The job requires typing, filing, and to answer phones.'", opts:["The job requires typing, filing, and answering phones.","The job requires to type, filing, and answering phones.","The job requires typing, to file, and answering phones.","No change needed."], a:0},
+{q:"Which sentence is grammatically parallel?", opts:["She is intelligent, kind, and works hard.","She is intelligent, kind, and hardworking.","She is intelligence, kind, and hardworking.","She intelligent, kind, and hardworking."], a:1},
+{q:"Choose the correct parallel structure:", opts:["Either you apologize or leaving.","Either you apologize or you leave.","Either apologizing or you leave.","Either you apologize or to leave."], a:1},
+{q:"Which list is parallel?", opts:["Fast, cheap, and reliability","Fast, cheap, and reliable","Fastly, cheap, and reliable","Fast, cheaply, and reliable"], a:1},
+{q:"Correct the sentence: 'My goals are to save money, traveling more, and learn a new skill.'", opts:["My goals are to save money, to travel more, and to learn a new skill.","My goals are saving money, traveling more, learn a new skill.","My goals are to saving money, traveling, learn skill.","No correction needed."], a:0}
+]
+},
+
+{
+id:"usage-errors", tag:"Style", title:"Common Usage Errors and Confusing Words",
+explain:`
+<p>Certain word pairs are frequently confused because they sound alike or are close in meaning.</p>
+<ul>
+<li><b>Affect vs. Effect</b> — "affect" is usually a verb (to influence); "effect" is usually a noun (a result). "The weather <b>affected</b> the game." / "The <b>effect</b> was immediate."</li>
+<li><b>Their vs. There vs. They're</b> — "their" (possession), "there" (place), "they're" (they are).</li>
+<li><b>Your vs. You're</b> — "your" (possession), "you're" (you are).</li>
+<li><b>Its vs. It's</b> — "its" (possession), "it's" (it is/has).</li>
+<li><b>Then vs. Than</b> — "then" (time/sequence), "than" (comparison).</li>
+<li><b>Fewer vs. Less</b> — "fewer" for countable nouns, "less" for uncountable nouns.</li>
+<li><b>Who vs. Whom</b> — "who" is a subject pronoun, "whom" is an object pronoun.</li>
+</ul>`,
+examples:[
+"Affect/Effect: Smoking can <b>affect</b> your health; the long-term <b>effect</b> is serious.",
+"Their/There/They're: <b>They're</b> going to <b>their</b> house over <b>there</b>.",
+"Your/You're: <b>You're</b> going to love <b>your</b> new phone.",
+"Its/It's: <b>It's</b> raining, and the dog wants <b>its</b> leash.",
+"Then/Than: She is taller <b>than</b> him; we ate <b>then</b> left.",
+"Fewer/Less: <b>Fewer</b> people came; there was <b>less</b> traffic.",
+"Who/Whom: <b>Who</b> is calling? To <b>whom</b> should I address this?"
+],
+quiz:[
+{q:"Choose correctly: 'The medicine had a strong ___ on her.'", opts:["affect","effect","effected","affecting"], a:1},
+{q:"Choose correctly: 'The noise did not ___ his concentration.'", opts:["effect","affect","affects","effects"], a:1},
+{q:"Choose correctly: '___ going to be late for ___ own party.'", opts:["Their / they're","They're / their","There / their","They're / there"], a:1},
+{q:"Choose correctly: 'I think ___ car is parked over ___.'", opts:["their / there","there / their","they're / their","their / they're"], a:0},
+{q:"Choose correctly: '___ sure ___ going to enjoy the trip.'", opts:["Your / you're","You're / your","Your / your","You're / you're"], a:1},
+{q:"Choose correctly: '___ almost time to feed the cat ___ dinner.'", opts:["It's / its","Its / it's","Its / its","It's / it's"], a:0},
+{q:"Choose correctly: 'I would rather read ___ watch TV.'", opts:["then","than","that","them"], a:1},
+{q:"Choose correctly: 'We finished the meeting and ___ went home.'", opts:["than","then","them","that"], a:1},
+{q:"Choose correctly: 'There were ___ apples in the basket this year.'", opts:["less","fewer","little","much"], a:1},
+{q:"Choose correctly: '___ did you give the letter to?'", opts:["Who","Whom","Which","Whose"], a:1}
+]
+}
+
+];
+
+/* ============================= RENDER ============================= */
+const navList = document.getElementById('navList');
+const container = document.getElementById('topicsContainer');
+let totalQuestions = 0;
+TOPICS.forEach(t=>totalQuestions += t.quiz.length);
+document.getElementById('stat-questions').textContent = totalQuestions;
+document.getElementById('stat-topics').textContent = TOPICS.length;
+
+TOPICS.forEach((t, idx)=>{
+  // nav item
+  const nav = document.createElement('div');
+  nav.className = 'nav-item';
+  nav.dataset.id = t.id;
+  nav.innerHTML = `<span class="n">${String(idx+1).padStart(2,'0')}</span><span>${t.title}</span>`;
+  nav.onclick = ()=>{ document.getElementById(t.id).scrollIntoView({behavior:'smooth', block:'start'}); };
+  navList.appendChild(nav);
+
+  // section
+  const sec = document.createElement('section');
+  sec.className = 'topic';
+  sec.id = t.id;
+
+  const examplesHtml = `<div class="example-box"><div class="ex-title">Examples</div><ul>${t.examples.map(e=>`<li>${e}</li>`).join('')}</ul></div>`;
+
+  let quizHtml = `<div class="quiz-block">
+    <div class="quiz-head">
+      <h3>Practice Quiz — ${t.quiz.length} Questions</h3>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <span class="score-tag" id="score-${t.id}">Score: 0 / ${t.quiz.length}</span>
+      </div>
+    </div>
+    <div id="qwrap-${t.id}">`;
+
+  t.quiz.forEach((q, qi)=>{
+    quizHtml += `<div class="q-item" data-correct="${q.a}">
+      <p class="q-text">${qi+1}. ${q.q}</p>
+      ${q.opts.map((o,oi)=>`<label class="opt"><input type="radio" name="${t.id}-q${qi}" value="${oi}"> ${o}</label>`).join('')}
+    </div>`;
+  });
+
+  quizHtml += `</div>
+    <div style="display:flex; gap:12px; margin-top:6px;">
+      <button class="check-btn" onclick="checkQuiz('${t.id}')">Check My Answers</button>
+      <button class="reset-btn" onclick="resetQuiz('${t.id}')">Reset</button>
+    </div>
+  </div>`;
+
+  sec.innerHTML = `
+    <div class="topic-head">
+      <div><span class="tag">${t.tag} · Topic ${idx+1} of ${TOPICS.length}</span><h2>${t.title}</h2></div>
+      <button class="print-btn" onclick="printSection('${t.id}')">🖨️ Print this section</button>
+    </div>
+    <div class="explain">${t.explain}</div>
+    ${examplesHtml}
+    ${quizHtml}
+  `;
+  container.appendChild(sec);
+});
+
+/* ============================= INTERACTIVITY ============================= */
+function checkQuiz(id){
+  const wrap = document.getElementById('qwrap-'+id);
+  const items = wrap.querySelectorAll('.q-item');
+  let correctCount = 0;
+  items.forEach(item=>{
+    const correctIdx = parseInt(item.dataset.correct);
+    const opts = item.querySelectorAll('.opt');
+    const selected = item.querySelector('input[type=radio]:checked');
+    opts.forEach((opt,i)=>{
+      opt.classList.remove('correct','wrong');
+      if(i===correctIdx) opt.classList.add('correct');
+    });
+    if(selected){
+      const selIdx = parseInt(selected.value);
+      if(selIdx===correctIdx) correctCount++;
+      else selected.closest('.opt').classList.add('wrong');
+    }
+  });
+  document.getElementById('score-'+id).textContent = `Score: ${correctCount} / ${items.length}`;
+  updateOverallScore();
+}
+
+function resetQuiz(id){
+  const wrap = document.getElementById('qwrap-'+id);
+  wrap.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);
+  wrap.querySelectorAll('.opt').forEach(o=>o.classList.remove('correct','wrong'));
+  document.getElementById('score-'+id).textContent = `Score: 0 / ${wrap.querySelectorAll('.q-item').length}`;
+  updateOverallScore();
+}
+
+function updateOverallScore(){
+  let total=0, correct=0;
+  TOPICS.forEach(t=>{
+    total += t.quiz.length;
+    const scoreEl = document.getElementById('score-'+t.id);
+    const match = scoreEl.textContent.match(/Score: (\d+) \/ (\d+)/);
+    if(match) correct += parseInt(match[1]);
+  });
+  document.getElementById('overallScore').textContent = `${correct} / ${total}`;
+  document.getElementById('overallBar').style.width = total? (correct/total*100)+'%' : '0%';
+}
+
+function printSection(id){
+  document.querySelectorAll('section.topic').forEach(s=>s.classList.remove('print-active'));
+  document.getElementById(id).classList.add('print-active');
+  window.print();
+}
+
+/* Search filter */
+document.getElementById('navSearch').addEventListener('input', function(){
+  const q = this.value.toLowerCase();
+  document.querySelectorAll('.nav-item').forEach(item=>{
+    item.style.display = item.textContent.toLowerCase().includes(q) ? 'flex' : 'none';
+  });
+});
+
+/* Active nav highlight on scroll */
+const sections = document.querySelectorAll('section.topic');
+const navItems = document.querySelectorAll('.nav-item');
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      navItems.forEach(n=>n.classList.remove('active'));
+      const active = document.querySelector(`.nav-item[data-id="${entry.target.id}"]`);
+      if(active) active.classList.add('active');
+    }
+  });
+}, {rootMargin:'-20% 0px -70% 0px'});
+sections.forEach(s=>observer.observe(s));
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+<head>
+    <meta charset="UTF-8">
+    <!-- ಇದು ಮೊಬೈಲ್‌ನಲ್ಲಿಯೂ ಡೆಸ್ಕ್‌ಟಾಪ್ ವ್ಯೂ ಬರುವುದನ್ನು ಖಚಿತಪಡಿಸುತ್ತದೆ -->
+    <meta name="viewport" content="width=1200, initial-scale=1.0">
+    <title>ನಿಮ್ಮ ಪೇಜ್ ಶೀರ್ಷಿಕೆ</title>
+</head>
+
+
+
+
+
+
+
+
+
+
+
+<style>
+@media print{
+  .no-print{
+    display:none !important;
+  }
+}
+</style>
+
+<div class="no-print" style="text-align:center;margin:15px 0;">
+  <a href="https://bilingualmediumschools.blogspot.com/2026/04/home-page.html"
+     target="_blank"
+     style="display:inline-block;
+            background:#1565c0;
+            color:#fff;
+            text-decoration:none;
+            padding:10px 18px;
+            border-radius:8px;
+            font-weight:bold;
+            font-size:16px;">
+<br> ರಚನೆ: ಮನೋಹರ್ ಆರ್‌ ಕೆ.ಜಿ.ಎಫ್<br>
+    🌐 School Resource Centre – Click Here to Visit
+  </a>
+</div>
+
